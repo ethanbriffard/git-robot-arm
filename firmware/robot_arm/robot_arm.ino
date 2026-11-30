@@ -52,7 +52,7 @@ unsigned long debounce5 = 0;
 
 
 void setup() {
-      Serial.begin(9600);
+      //Serial.begin(9600);
       servo_hand.attach(servo_hand_pin);
       //
       
@@ -61,7 +61,7 @@ void setup() {
       servo_arm.write(serv_arm_val);
       servo_hand.write(serv_hand_val);
 
-      myStepper.setSpeed(5);
+      myStepper.setSpeed(7); // Set the speed between 5 and 12 rpm included:
       pinMode(buttonPin2, INPUT_PULLUP); //change direction of servo-arm
       pinMode(buttonPin3, INPUT_PULLUP);  //change direction of servo-hand
       pinMode(buttonPin4, INPUT_PULLUP);  //stop the stepmotor
@@ -75,10 +75,10 @@ void loop() {
    if (digitalRead(buttonPin2) == LOW && (millis() - debounce2) > 500) {
     serv_arm_dir = !serv_arm_dir;
     debounce2 = millis();
-    Serial.println(serv_arm_dir ? "Serv_arm forward" : "Serv_arm backward");
+    //Serial.println(serv_arm_dir ? "Serv_arm forward" : "Serv_arm backward");
     }
     if(serv_arm_val<130 and serv_arm_dir){
-      if ((millis() - serv_arm_deb) > 100){
+      if ((millis() - serv_arm_deb) > 25){
       serv_arm_val = serv_arm_val + 2;
       servo_arm.write(serv_arm_val);
    
@@ -86,8 +86,8 @@ void loop() {
     }
     }
     if(serv_arm_val>10 and !serv_arm_dir){
-      if ((millis() - serv_arm_deb) > 100){
-      serv_arm_val = serv_arm_val - 2;
+      if ((millis() - serv_arm_deb) > 10){
+      serv_arm_val = serv_arm_val - 1;
       servo_arm.write(serv_arm_val); 
       
 
@@ -98,10 +98,10 @@ void loop() {
    if (digitalRead(buttonPin3) == LOW && (millis() - debounce3) > 500) {
     serv_hand_dir = !serv_hand_dir;
     debounce3 = millis();
-    Serial.println(serv_hand_dir ? "Serv_hand opening" : "Serv_hand closing");
+    //Serial.println(serv_hand_dir ? "Serv_hand opening" : "Serv_hand closing");
     }
-    if(serv_hand_val <= 110 and serv_hand_dir){
-      if ((millis() - serv_hand_deb) > 100){
+    if(serv_hand_val <= 60 and serv_hand_dir){
+      if ((millis() - serv_hand_deb) > 25){
       serv_hand_val = serv_hand_val + 2;
       servo_hand.write(serv_hand_val); 
       serv_hand_deb = millis();
@@ -109,7 +109,7 @@ void loop() {
     }
 
     if(serv_hand_val >= 2 and !serv_hand_dir){
-      if ((millis() - serv_hand_deb) > 100){
+      if ((millis() - serv_hand_deb) > 25){
       serv_hand_val = serv_hand_val - 2;
       servo_hand.write(serv_hand_val);
       serv_hand_deb = millis();
@@ -121,7 +121,7 @@ void loop() {
     if (digitalRead(buttonPin4) == LOW && (millis() - debounce4) > 500) {
     motorState = !motorState;
     debounce4 = millis();
-    Serial.println(motorState ? "Motor ON" : "Motor OFF");
+    //Serial.println(motorState ? "Motor ON" : "Motor OFF");
     }
     if (motorState) {
       myStepper.step(motorDirection);
