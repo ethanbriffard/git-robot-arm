@@ -2,8 +2,9 @@
 (Work in progress)
 
 Project made to show and improve my skills: a 3-axis robotic arm made with what I had on hand. The housing is half printed and half cut with laser. For now it is controlled by an Arduino which will be replaced by an ESP32 in the future.
+
 <p align="center">
-  <video src="docs/Video-V2.mp4" controls muted loop width="500">Your browser does not support the video tag.</video>
+  <video src="docs/Video-V22.mp4" controls muted loop width="500">Your browser does not support the video tag.</video>
 </p>
 
 ### First version -> Last version
