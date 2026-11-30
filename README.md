@@ -1,3 +1,7 @@
+
+
+
+
 # Robotic Arm
 (Work in progress)
 
@@ -6,6 +10,7 @@ Project made to show and improve my skills: a 3-axis robotic arm made with what 
 <p align="center">
   <video src="docs/Video-V22.mp4" controls muted loop width="500">Your browser does not support the video tag.</video>
 </p>
+https://github.com/user-attachments/assets/953c3f91-ce4c-4fee-affa-7d60418b4adc
 
 ### First version -> Last version
 <p align="center">
